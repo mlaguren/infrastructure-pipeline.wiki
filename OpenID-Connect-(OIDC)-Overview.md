@@ -52,5 +52,32 @@ flowchart TD
 ```
 
 # Setting Up OIDC In AWS
+## Identity Provider
 
+1. Sign in to AWS as an Administrator
+1. Go to IAM → Identity Providers → Add Provider
+1. Select OpenID Connect
+1. Enter the Provider URL & Audience, then click Add Provider<br>
+Provider URL
+```
+https://token.actions.githubusercontent.com
+```
+Audience
+```
+sts.amazonaws.com
+```
+## Role
+1. Go to IAM → Roles → Create Role
+1. Choose Web Identity
+1. Select sts.amazonaws.com (as the identity provider)
+1. Select sts.amazonaws.com as the audience
+1. Add the Organization name or user name
+1. Optional for repository/branch names
+1. Click on Next
+1. Add Administration Access as the policy
+1. Click on Next
+1. Give the role a name
+1. Click on create role
 
+## ARN Value
+Once the role has been created, copy its ARN. You’ll use this ARN in your GitHub Actions workflow to authenticate securely with AWS via OIDC.
